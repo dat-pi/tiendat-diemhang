@@ -33,7 +33,7 @@ window.WEDDING = {
   },
 
   // Ảnh album theo đúng thứ tự hiển thị
-  album: Array.from({ length: 19 }, (_, i) => `assets/photos/album-${String(i + 1).padStart(2, "0")}.jpg`),
+  album: Array.from({ length: 28 }, (_, i) => `assets/photos/album-${String(i + 1).padStart(2, "0")}.jpg`),
 
   gifts: [
     { role: "Chú Rể", name: "NGUYEN TIEN DAT", bank: "MBBank", account: "0866933201", qr: "assets/photos/qr.png" },

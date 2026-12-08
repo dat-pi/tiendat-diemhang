@@ -84,7 +84,7 @@
   const lightbox = $("#lightbox");
   let current = 0, timer, startX = null, swiped = false;
 
-  const slides = C.album.map((src, i) => el("img", { src, alt: `Ảnh cưới ${i + 1}`, draggable: false }));
+  const slides = C.album.map((src, i) => el("img", { alt: `Ảnh cưới ${i + 1}`, draggable: false }));
   $("#flow").append(...slides);
 
   const show = (i) => {
@@ -94,6 +94,7 @@
       if (off > total / 2) off -= total;
       if (off < -total / 2) off += total;
       const a = Math.abs(off);
+      if (a <= 3 && !img.getAttribute("src")) img.src = C.album[k];
       const shift = off * $("#flow").clientWidth * 0.62;
       img.style.transform = `translateX(-50%) translateX(${shift}px) translateZ(${-220 * a}px) rotateY(${-Math.sign(off) * 45}deg)`;
       img.style.opacity = a > 2 ? 0 : 1 - a * 0.25;
@@ -150,6 +151,7 @@
   });
   show(0);
   autoplay();
+  new ResizeObserver(() => show(current)).observe($("#flow"));
 
   /* ---------- Hộp thoại ---------- */
   $$("[data-open]").forEach((b) => (b.onclick = () => $(`#${b.dataset.open}`).showModal()));
