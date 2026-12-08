@@ -2,8 +2,8 @@
    SỬA THÔNG TIN THIỆP Ở FILE NÀY. Không cần đụng vào file khác.
    ========================================================================== */
 window.WEDDING = {
-  groom: { short: "Tiến Đạt", full: "Nguyễn Tiến Đạt", rank: "Út Nam", photo: "assets/photos/groom.jpg" },
-  bride: { short: "Diễm Hằng", full: "Nguyễn Diễm Hằng", rank: "Út Nữ", photo: "assets/photos/bride.jpg" },
+  groom: { short: "Tiến Đạt", full: "Nguyễn Tiến Đạt", rank: "Út Nam", photo: "assets/photos/groom.jpg", preview: "assets/photos/groom-full.jpg" },
+  bride: { short: "Diễm Hằng", full: "Nguyễn Diễm Hằng", rank: "Út Nữ", photo: "assets/photos/bride.jpg", preview: "assets/photos/bride-full.jpg" },
 
   groomFamily: { father: "Ông Nguyễn Tiến Sỹ", mother: "Bà Đinh Thị Thảo", address: "Xóm 4 - Thôn Lương - Đại Đồng - Bắc Ninh" },
   brideFamily: { father: "Ông Nguyễn Đăng Xuất", mother: "Bà Phương Thị Liên", address: "Bình Ngô - Mão Điền - Bắc Ninh" },

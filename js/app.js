@@ -101,10 +101,6 @@
       img.style.pointerEvents = a > 1 ? "none" : "";
     });
     $("#counter").textContent = `${current + 1} / ${total}`;
-    if (lightbox.open) {
-      $("img", lightbox).src = C.album[current];
-      $("p", lightbox).textContent = `${current + 1} / ${total}`;
-    }
   };
   const autoplay = () => {
     clearInterval(timer);
@@ -112,26 +108,45 @@
   };
   const step = (n) => { show(current + n); autoplay(); };
 
-  const swipe = (node) => {
+  // Trình xem ảnh toàn màn hình, dùng cho album và ảnh cô dâu chú rể
+  let viewing = C.album, viewIndex = 0;
+  const view = (i, list = viewing) => {
+    viewing = list;
+    viewIndex = (i + list.length) % list.length;
+    $("img", lightbox).src = list[viewIndex];
+    $("p", lightbox).textContent = `${viewIndex + 1} / ${list.length}`;
+    if (!lightbox.open) lightbox.showModal();
+    if (list === C.album) show(viewIndex);
+  };
+
+  const swipe = (node, move) => {
     node.addEventListener("pointerdown", (e) => { startX = e.clientX; swiped = false; });
     node.addEventListener("pointerup", (e) => {
-      if (startX !== null && Math.abs(e.clientX - startX) > 40) { swiped = true; step(e.clientX < startX ? 1 : -1); }
+      if (startX !== null && Math.abs(e.clientX - startX) > 40) { swiped = true; move(e.clientX < startX ? 1 : -1); }
       startX = null;
     });
   };
-  swipe($("#flow"));
-  swipe($("img", lightbox));
+  swipe($("#flow"), step);
+  swipe($("img", lightbox), (n) => view(viewIndex + n));
+  $("img", lightbox).draggable = false;
+  const portraits = [C.groom.preview || C.groom.photo, C.bride.preview || C.bride.photo];
+  $$("[data-portrait]").forEach((frame) => {
+    const open = () => view(+frame.dataset.portrait, portraits);
+    frame.addEventListener("click", open);
+    frame.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); }
+    });
+  });
   slides.forEach((img, i) => img.addEventListener("click", () => {
     if (swiped) return;
     if (i !== current) return step(i - current);
-    lightbox.showModal();
-    show(i);
+    view(i, C.album);
   }));
-  $(".prev", lightbox).onclick = () => step(-1);
-  $(".next", lightbox).onclick = () => step(1);
+  $(".prev", lightbox).onclick = () => view(viewIndex - 1);
+  $(".next", lightbox).onclick = () => view(viewIndex + 1);
   lightbox.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowLeft") step(-1);
-    if (e.key === "ArrowRight") step(1);
+    if (e.key === "ArrowLeft") view(viewIndex - 1);
+    if (e.key === "ArrowRight") view(viewIndex + 1);
   });
   show(0);
   autoplay();
@@ -298,6 +313,35 @@
   musicBtn.onclick = () => setMusic(!playing);
   document.addEventListener("visibilitychange", () => playing && (document.hidden ? music.pause() : music.play()));
 
+  /* ---------- Tự cuộn ---------- */
+  // Khách chạm, lăn chuột hoặc đang xem ảnh / điền form thì dừng; rảnh vài giây lại cuộn tiếp
+  const autoScroll = () => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const SPEED = 45, IDLE = 4000; // px mỗi giây, thời gian chờ sau khi khách thao tác
+    let resumeAt = performance.now() + 1500, touching = false, last = performance.now(), carry = 0;
+    const hold = () => (resumeAt = performance.now() + IDLE);
+    ["wheel", "pointerdown", "keydown", "touchmove"].forEach((t) => addEventListener(t, hold, { passive: true }));
+    addEventListener("touchstart", () => { touching = true; hold(); }, { passive: true });
+    ["touchend", "touchcancel"].forEach((t) => addEventListener(t, () => { touching = false; hold(); }, { passive: true }));
+
+    const frame = (now) => {
+      const dt = Math.min(now - last, 50);
+      last = now;
+      const busy = touching || now < resumeAt || $("dialog[open]") || document.activeElement?.matches("input, textarea");
+      if (!busy) {
+        carry += (dt * SPEED) / 1000;
+        if (carry >= 1) {
+          scrollBy({ top: Math.floor(carry), behavior: "instant" });
+          carry %= 1;
+        }
+        // Tới cuối thiệp thì thôi
+        if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) return;
+      }
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  };
+
   /* ---------- Mở thiệp ---------- */
   const petals = $("#petals");
   for (let i = 0; i < 14; i++) {
@@ -317,5 +361,6 @@
       if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
     }), { threshold: 0.12 });
     $$(".reveal").forEach((n) => io.observe(n));
+    autoScroll();
   };
 })();
