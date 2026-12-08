@@ -11,6 +11,7 @@
 html { scroll-behavior: smooth; }
 body { font-family: var(--serif); color: var(--ink); background: #efe9df; -webkit-tap-highlight-color: transparent; }
 body.locked { overflow: hidden; }
+body.locked .card { display: none; }
 button, input, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; border: 0; background: none; }
 img { display: block; max-width: 100%; }

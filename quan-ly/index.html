@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Quản lý khách mời</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <header>
+    <h1>Khách mời</h1>
+    <a id="preview" target="_blank" rel="noopener">Xem thiệp</a>
+    <button type="button" id="reload">Tải lại</button>
+  </header>
+
+  <main>
+    <form id="login" hidden>
+      <p>Mở bảng tính "khách mời", vào tab <b>quan ly</b> rồi bấm vào link quản lý. Hoặc dán mã quản lý vào đây:</p>
+      <input name="key" type="password" placeholder="Mã quản lý" autocomplete="current-password" required>
+      <button class="primary">Vào trang quản lý</button>
+    </form>
+
+    <div id="app" hidden>
+      <section id="stats"></section>
+
+      <form id="addForm" class="box">
+        <label for="names">Thêm khách (mỗi dòng một tên)</label>
+        <textarea id="names" rows="3" placeholder="Anh Nam&#10;Gia đình bác Tư&#10;Bạn Linh" required></textarea>
+        <button class="primary">Thêm khách</button>
+      </form>
+
+      <div class="filters">
+        <input id="search" type="search" placeholder="Tìm tên khách" aria-label="Tìm tên khách">
+        <select id="filter" aria-label="Lọc">
+          <option value="all">Tất cả</option>
+          <option value="unsent">Chưa gửi</option>
+          <option value="sent">Đã gửi</option>
+          <option value="yes">Sẽ đến</option>
+          <option value="no">Không đến</option>
+          <option value="wait">Chưa trả lời</option>
+        </select>
+      </div>
+
+      <ul id="guests"></ul>
+
+      <details id="others" class="box"><summary></summary><ul></ul></details>
+      <details id="wishes" class="box"><summary></summary><ul></ul></details>
+    </div>
+  </main>
+
+  <div id="toast" role="status"></div>
+
+  <script src="../js/config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

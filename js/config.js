@@ -47,5 +47,8 @@ window.WEDDING = {
   // Để trống: dữ liệu chỉ lưu trên máy người xem.
   endpoint: "https://script.google.com/macros/s/AKfycby9pmWq0VNAjbvlS7_KoIXctH7HrX6cOWMzma0F4jjcD-LcI_qxIpGePzO0SdJLXywOQg/exec",
 
+  // Lời mời copy từ trang quản lý. {name} và {link} được thay tự động
+  inviteMessage: "Trân trọng kính mời {name} đến chung vui cùng Tiến Đạt & Diễm Hằng. Thiệp mời: {link}",
+
   thanks: "Sự hiện diện của quý khách là niềm vinh hạnh của gia đình chúng tôi!",
 };

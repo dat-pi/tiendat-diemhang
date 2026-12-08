@@ -24,8 +24,12 @@
   document.title = `${C.groom.short} & ${C.bride.short} | Thiệp cưới`;
   $("#coverDate").textContent = `${main.d} tháng ${main.m}, ${main.y}`;
 
-  // Link riêng cho từng khách: ?to=Anh Nam
-  const guest = new URLSearchParams(location.search).get("to")?.trim().slice(0, 60);
+  // Link riêng cho từng khách: ?to=Anh Nam&g=mã khách
+  const params = new URLSearchParams(location.search);
+  const guest = params.get("to")?.trim().slice(0, 60);
+  const guestId = params.get("g")?.slice(0, 12) || "";
+  const ANSWERED = `thiep-rsvp:${guestId || guest || ""}`;
+  const PENDING = "thiep-pending";
   if (guest) {
     $("#guest").textContent = guest;
     $("#guest").hidden = false;
@@ -200,7 +204,7 @@
       return;
     }
     // text/plain để trình duyệt không gửi preflight (Apps Script không hỗ trợ)
-    const res = await fetch(C.endpoint, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(data) });
+    const res = await fetch(C.endpoint, { method: "POST", keepalive: true, headers: { "Content-Type": "text/plain" }, body: JSON.stringify(data) });
     if (!res.ok || !(await res.json()).ok) throw new Error("save failed");
   };
   const DEMO = " (bản xem thử: chỉ lưu trên máy này)";
@@ -234,18 +238,44 @@
   });
 
   onSubmit($("#wishForm"), async (data) => {
-    await save({ type: "wish", ...data });
+    await save({ type: "wish", ...data, guest: guestId });
     $(".empty", list)?.remove();
     list.prepend(wishItem(data));
     $("#wishForm").reset();
     toast("Cảm ơn lời chúc của bạn ♥" + (C.endpoint ? "" : DEMO));
   });
 
+  // Câu trả lời được xếp hàng và gửi ngầm; mất mạng thì gửi lại ở lần mở sau
+  const stored = (k) => {
+    try { return JSON.parse(localStorage.getItem(k)); } catch { return null; }
+  };
+  const remember = (k, v) => {
+    try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; }
+  };
+  let flushing = false;
+  const flush = async () => {
+    if (flushing) return;
+    flushing = true;
+    try {
+      let queue = stored(PENDING) || [];
+      while (queue.length) {
+        await save(queue[0]);
+        queue = (stored(PENDING) || []).slice(1);
+        remember(PENDING, queue);
+      }
+    } catch { /* thử lại sau */ }
+    flushing = false;
+  };
+  flush();
+
   onSubmit($("#rsvpForm"), async (data) => {
-    await save({ type: "rsvp", ...data });
+    const entry = { type: "rsvp", ...data, guest: guestId };
+    remember(ANSWERED, data.attend);
     $("#rsvpModal").close();
-    $("#rsvpForm").reset();
+    openCard(); // gọi ngay trong cú bấm để trình duyệt cho phát nhạc
     toast((data.attend === "yes" ? "Hẹn gặp bạn tại tiệc cưới ♥" : "Cảm ơn bạn đã phản hồi ♥") + (C.endpoint ? "" : DEMO));
+    if (remember(PENDING, [...(stored(PENDING) || []), entry])) flush();
+    else save(entry).catch(() => toast("Gửi xác nhận chưa được, bạn thử lại nhé"));
   });
 
   const SUGGESTIONS = [
@@ -353,7 +383,19 @@
     petals.append(s);
   }
 
+  // Phải trả lời xác nhận tham dự thì mới mở được thiệp (đã trả lời rồi thì mở luôn)
   $("#openBtn").onclick = () => {
+    const owner = params.has("xem") && localStorage.getItem("thiep-admin-key");
+    if (owner || stored(ANSWERED)) return openCard();
+    $("#rsvpModal .confirm").textContent = "Gửi và mở thiệp";
+    $("#rsvpModal").showModal();
+  };
+
+  let opened = false;
+  function openCard() {
+    if (opened) return;
+    opened = true;
+    $("#rsvpModal .confirm").textContent = "Gửi xác nhận";
     $("#cover").classList.add("gone");
     document.body.classList.remove("locked");
     scrollTo(0, 0);
@@ -364,5 +406,5 @@
     }), { threshold: 0.12 });
     $$(".reveal").forEach((n) => io.observe(n));
     autoScroll();
-  };
+  }
 })();

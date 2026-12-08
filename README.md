@@ -13,9 +13,16 @@ Nhạc nền đang phát từ `cdn.chungdoi.com`; nếu link đó ngừng hoạt
 
 Lưu ý: repo và trang là **công khai**, ai có link đều xem được ảnh, địa chỉ và số tài khoản.
 
-## Link mời riêng từng khách
+## Trang quản lý khách mời
 
-Thêm `?to=` vào cuối link, ví dụ `?to=Anh%20Nam`.
+Địa chỉ: `/quan-ly/`. Thêm khách, copy link hoặc lời mời, xem ai đã được gửi và ai đã trả lời.
+Vào bằng link ở tab **quan ly** trong bảng tính (đừng gửi link đó cho ai).
+
+Khách phải xác nhận tham dự mới mở được thiệp. Nút **Xem thiệp** trong trang quản lý bỏ qua bước này, chỉ trên máy đã đăng nhập quản lý.
+
+## Sửa Apps Script
+
+Sau khi dán mã mới: **Triển khai → Quản lý bản triển khai → sửa → Phiên bản mới**, để giữ nguyên link `/exec`.
 
 ## Lưu xác nhận tham dự và lời chúc
 
