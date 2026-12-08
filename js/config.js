@@ -39,12 +39,13 @@ window.WEDDING = {
     { role: "Chú Rể", name: "NGUYEN TIEN DAT", bank: "MBBank", account: "0866933201", qr: "assets/photos/qr.png" },
   ],
 
-  // Đường dẫn file mp3 (vd "assets/music.mp3"). Để trống: phát giai điệu hộp nhạc tự tạo.
-  music: "",
+  // Bài nhạc phát từ máy chủ chungdoi.com. Muốn chủ động hơn: thêm file "assets/music.mp3" rồi đổi đường dẫn.
+  // Nếu không tải được, thiệp tự phát giai điệu hộp nhạc.
+  music: "https://cdn.chungdoi.com/music/le-duong.mp3",
 
   // Link Web App của Google Apps Script để lưu xác nhận tham dự + lời chúc (xem README).
   // Để trống: dữ liệu chỉ lưu trên máy người xem.
-  endpoint: "",
+  endpoint: "https://script.google.com/macros/s/AKfycby9pmWq0VNAjbvlS7_KoIXctH7HrX6cOWMzma0F4jjcD-LcI_qxIpGePzO0SdJLXywOQg/exec",
 
   thanks: "Sự hiện diện của quý khách là niềm vinh hạnh của gia đình chúng tôi!",
 };

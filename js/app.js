@@ -242,12 +242,7 @@
 
   /* ---------- Nhạc nền ---------- */
   const musicBtn = $("#musicBtn");
-  const music = (() => {
-    if (C.music) {
-      const audio = new Audio(C.music);
-      audio.loop = true;
-      return { play: () => audio.play(), pause: () => audio.pause() };
-    }
+  const musicBox = (() => {
     // Hộp nhạc tự tạo theo vòng hoà âm Canon in D (Pachelbel)
     const CHORDS = [
       [146.8, 587.3, 740, 880], [110, 554.4, 659.3, 880], [123.5, 493.9, 587.3, 740], [92.5, 440, 554.4, 740],
@@ -283,6 +278,15 @@
         loop = setInterval(schedule, 150);
       },
       pause() { clearInterval(loop); ctx?.suspend(); },
+    };
+  })();
+  const music = (() => {
+    if (!C.music) return musicBox;
+    const audio = new Audio(C.music);
+    audio.loop = true;
+    return {
+      play: () => audio.play().catch((e) => (e.name === "NotSupportedError" ? musicBox.play() : Promise.reject(e))),
+      pause: () => { audio.pause(); musicBox.pause(); },
     };
   })();
   let playing = false;

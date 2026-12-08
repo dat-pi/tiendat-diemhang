@@ -9,7 +9,7 @@ Trang tĩnh (HTML/CSS/JS thuần), chạy trên GitHub Pages. Không cần build
 3. Muốn dùng nhạc riêng: thêm file mp3 và điền `music`.
 4. Commit và push, GitHub Pages tự cập nhật sau khoảng 1 phút.
 
-Nhạc nền: thiệp đang phát giai điệu hộp nhạc tự tạo.
+Nhạc nền đang phát từ `cdn.chungdoi.com`; nếu link đó ngừng hoạt động, thêm file mp3 của bạn và sửa `music`.
 
 Lưu ý: repo và trang là **công khai**, ai có link đều xem được ảnh, địa chỉ và số tài khoản.
 
