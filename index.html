@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Tiến Đạt &amp; Diễm Hằng | Thiệp cưới</title>
+  <meta property="og:title" content="Tiến Đạt &amp; Diễm Hằng - 12.12.2026">
+  <meta property="og:image" content="https://dat-pi.github.io/tiendat-diemhang/assets/photos/album-01.jpg">
+  <meta property="og:description" content="Trân trọng kính mời bạn đến chung vui cùng chúng tôi.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Beau+Rivage&family=EB+Garamond:wght@400;500;600;700&family=Roboto:wght@300;400;500;600&family=Viaoda+Libre&display=swap&subset=vietnamese" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="locked">
+
+  <!-- Bìa thiệp -->
+  <div id="cover">
+    <div id="petals" aria-hidden="true"></div>
+    <div class="cover-card">
+      <img class="deco deco-tl" src="assets/branch.svg" alt="">
+      <img class="deco deco-br" src="assets/branch.svg" alt="">
+      <div class="seal" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.7-9.2C.8 8.6 2.4 4.5 6.4 4.5c2.3 0 3.9 1.3 5.6 3.3 1.7-2 3.3-3.3 5.6-3.3 4 0 5.6 4.1 4.1 7.3C19.5 16.4 12 21 12 21z"/></svg>
+      </div>
+      <h1><span data-t="groom.short"></span><i>&amp;</i><span data-t="bride.short"></span></h1>
+      <div class="ornament" aria-hidden="true">❦</div>
+      <p class="cover-date" id="coverDate"></p>
+      <p class="cover-invite">Thân Mời</p>
+      <p class="cover-guest" id="guest" hidden></p>
+      <button type="button" id="openBtn" class="btn-pill">Mở thiệp</button>
+    </div>
+  </div>
+
+  <!-- Nội dung thiệp -->
+  <main class="card">
+    <section class="hero">
+      <img class="deco hero-tr" src="assets/branch.svg" alt="">
+      <img class="deco hero-bl" src="assets/branch.svg" alt="">
+      <h2 class="save reveal">SAVE THE DATE</h2>
+      <div class="duo">
+        <figure class="frame frame-groom reveal"><img data-src="groom.photo" alt="Chú rể"></figure>
+        <figure class="frame frame-bride reveal"><img data-src="bride.photo" alt="Cô dâu"></figure>
+        <div class="label label-bride reveal"><small>Cô Dâu</small><b data-t="bride.short"></b></div>
+        <div class="label label-groom reveal"><small>Chú Rể</small><b data-t="groom.short"></b></div>
+      </div>
+    </section>
+
+    <section class="families">
+      <h2 class="title reveal">Thông tin lễ thành hôn</h2>
+      <div class="cols reveal">
+        <div>
+          <p class="side">Nhà Trai</p>
+          <p class="parent" data-t="groomFamily.father"></p>
+          <p class="parent" data-t="groomFamily.mother"></p>
+          <p class="addr" data-t="groomFamily.address"></p>
+        </div>
+        <div>
+          <p class="side">Nhà Gái</p>
+          <p class="parent" data-t="brideFamily.father"></p>
+          <p class="parent" data-t="brideFamily.mother"></p>
+          <p class="addr" data-t="brideFamily.address"></p>
+        </div>
+      </div>
+      <p class="announce reveal" data-t="announce"></p>
+      <div class="fullnames">
+        <p class="fullname reveal" data-t="groom.full"></p>
+        <p class="rank reveal" data-t="groom.rank"></p>
+        <p class="amp reveal">&amp;</p>
+        <p class="fullname reveal" data-t="bride.full"></p>
+        <p class="rank reveal" data-t="bride.rank"></p>
+      </div>
+    </section>
+
+    <section class="party">
+      <h3 class="sub reveal" data-t="party.title"></h3>
+      <div class="datebox reveal" data-date="party"></div>
+    </section>
+
+    <section class="album">
+      <h2 class="title reveal">Album Ảnh</h2>
+      <div class="flow reveal" id="flow"></div>
+      <p class="counter" id="counter"></p>
+    </section>
+
+    <section class="ceremony">
+      <h2 class="title reveal" data-t="ceremony.title"></h2>
+      <p class="lead reveal" data-t="ceremony.lead"></p>
+      <div class="datebox strong reveal" data-date="ceremony"></div>
+
+      <h3 class="count-title reveal">Cùng đếm ngược</h3>
+      <p class="countdown reveal" id="countdown"></p>
+
+      <div class="calendar reveal" id="calendar"></div>
+      <a class="link" id="addCal" target="_blank" rel="noopener">Thêm vào lịch</a>
+      <button type="button" class="btn-pill small" data-open="rsvpModal">XÁC NHẬN THAM DỰ</button>
+    </section>
+
+    <section class="venue">
+      <h2 class="title reveal" data-t="venue.title"></h2>
+      <p class="addr big reveal" data-t="venue.address"></p>
+      <iframe id="map" title="Bản đồ địa điểm" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <a class="direction" id="direction" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg> Chỉ đường
+      </a>
+    </section>
+
+    <section class="guestbook">
+      <h2 class="title reveal">Sổ lưu bút</h2>
+      <form id="wishForm" class="reveal">
+        <input name="name" placeholder="Nhập tên*" maxlength="60" required aria-label="Tên của bạn">
+        <textarea name="message" placeholder="Nhập lời chúc*" rows="3" maxlength="500" required aria-label="Lời chúc"></textarea>
+        <div class="row">
+          <button type="button" id="magic" class="magic" title="Gợi ý lời chúc" aria-label="Gợi ý lời chúc">🪄</button>
+          <button type="submit" class="send">GỬI LỜI CHÚC</button>
+        </div>
+      </form>
+      <ul id="wishes"></ul>
+    </section>
+
+    <section class="gift">
+      <h2 class="title dark reveal">Hộp Quà Mừng</h2>
+      <button type="button" class="envelopes reveal" data-open="giftSheet" aria-label="Mở hộp quà mừng">
+        <img class="env env-back" src="assets/envelope.svg" alt="">
+        <img class="env env-front" src="assets/envelope.svg" alt="">
+        <i>✦</i><i>✦</i><i>✦</i><i>✦</i>
+      </button>
+      <p class="hint">Nhấn để mở</p>
+    </section>
+
+    <footer data-t="thanks"></footer>
+  </main>
+
+  <button type="button" id="musicBtn" aria-label="Bật / tắt nhạc" hidden><span></span><span></span><span></span><span></span></button>
+
+  <dialog id="rsvpModal" class="modal">
+    <button type="button" class="close" data-close aria-label="Đóng">✕</button>
+    <h3>Xác nhận tham dự</h3>
+    <p>Sự hiện diện của bạn là niềm vinh hạnh cho gia đình chúng tôi. Xin xác nhận để chúng tôi chuẩn bị chu đáo nhất.</p>
+    <form id="rsvpForm">
+      <label for="rsvpName">Tên của bạn</label>
+      <input id="rsvpName" name="name" placeholder="Nhập tên của bạn" maxlength="60" required>
+      <fieldset>
+        <legend>Bạn sẽ đến chứ?</legend>
+        <label class="choice"><input type="radio" name="attend" value="yes" required><span>✓</span> Tôi sẽ đến</label>
+        <label class="choice"><input type="radio" name="attend" value="no"><span>✕</span> Rất tiếc, tôi không thể đến</label>
+      </fieldset>
+      <button type="submit" class="confirm">Gửi xác nhận</button>
+    </form>
+  </dialog>
+
+  <dialog id="giftSheet" class="sheet">
+    <header>Hộp Quà Mừng<button type="button" data-close aria-label="Đóng">✕</button></header>
+    <div id="giftList"></div>
+  </dialog>
+
+  <dialog id="lightbox" class="lightbox">
+    <button type="button" class="close" data-close aria-label="Đóng">✕</button>
+    <button type="button" class="nav prev" aria-label="Ảnh trước">‹</button>
+    <img alt="Ảnh cưới">
+    <button type="button" class="nav next" aria-label="Ảnh sau">›</button>
+    <p></p>
+  </dialog>
+
+  <div id="toast" role="status"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

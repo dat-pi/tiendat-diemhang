@@ -1,0 +1,30 @@
+# Thiệp cưới online
+
+Trang tĩnh (HTML/CSS/JS thuần), chạy trên GitHub Pages. Không cần build.
+
+## Thay thông tin của bạn
+
+1. Sửa [js/config.js](js/config.js): tên, bố mẹ, ngày giờ, địa chỉ, số tài khoản.
+2. Bỏ ảnh thật vào `assets/photos/` rồi đổi đường dẫn `photo`, `album`, `qr` trong config.
+3. Muốn dùng nhạc riêng: thêm file mp3 và điền `music`.
+4. Commit và push, GitHub Pages tự cập nhật sau khoảng 1 phút.
+
+Nhạc nền: thiệp đang phát giai điệu hộp nhạc tự tạo.
+
+Lưu ý: repo và trang là **công khai**, ai có link đều xem được ảnh, địa chỉ và số tài khoản.
+
+## Link mời riêng từng khách
+
+Thêm `?to=` vào cuối link, ví dụ `?to=Anh%20Nam`.
+
+## Lưu xác nhận tham dự và lời chúc
+
+GitHub Pages không lưu được dữ liệu. Làm theo hướng dẫn đầu file
+[apps-script/Code.gs](apps-script/Code.gs) rồi điền `endpoint` trong config.
+Khi chưa cấu hình, dữ liệu chỉ nằm trên máy người xem.
+
+## Chạy thử trên máy
+
+```
+python -m http.server 8080
+```

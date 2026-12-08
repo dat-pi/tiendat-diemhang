@@ -1,0 +1,50 @@
+/* ==========================================================================
+   SỬA THÔNG TIN THIỆP Ở FILE NÀY. Không cần đụng vào file khác.
+   ========================================================================== */
+window.WEDDING = {
+  groom: { short: "Tiến Đạt", full: "Nguyễn Tiến Đạt", rank: "Út Nam", photo: "assets/photos/groom.jpg" },
+  bride: { short: "Diễm Hằng", full: "Nguyễn Diễm Hằng", rank: "Út Nữ", photo: "assets/photos/bride.jpg" },
+
+  groomFamily: { father: "Ông Nguyễn Tiến Sỹ", mother: "Bà Đinh Thị Thảo", address: "Xóm 4 - Thôn Lương - Đại Đồng - Bắc Ninh" },
+  brideFamily: { father: "Ông Nguyễn Đăng Xuất", mother: "Bà Phương Thị Liên", address: "Bình Ngô - Mão Điền - Bắc Ninh" },
+
+  announce: "Trân trọng báo tin\nlễ đính hôn của con chúng tôi",
+
+  // Ngày giờ viết dạng NĂM-THÁNG-NGÀYTgiờ:phút+07:00. Ngày âm lịch tự điền tay.
+  party: {
+    time: "2026-12-11T17:30:00+07:00",
+    lunar: "Tức ngày 3 tháng 11 năm Bính Ngọ",
+    title: "Thông tin tiệc cưới tại\ntư gia nhà trai",
+  },
+  ceremony: {
+    time: "2026-12-12T08:00:00+07:00",
+    lunar: "Tức ngày 4 tháng 11 năm Bính Ngọ",
+    title: "Lễ thành hôn được cử hành tại tư gia nhà trai",
+    lead: "Lễ đính hôn sẽ diễn ra vào lúc:",
+    calendarTitle: "Lễ đính hôn Nguyễn Tiến Đạt & Nguyễn Diễm Hằng",
+  },
+
+  venue: {
+    title: "Tiệc cưới sẽ tổ chức tại gia đình nhà trai",
+    address: "Xóm 4 - Thôn Lương - Đại Đồng - Bắc Ninh",
+    mapEmbed: "https://maps.google.com/maps?q=C%C3%B4ng+ty+Bao+B%C3%AC+%C4%90%E1%BA%A1i+Ngh%C4%A9a&ll=21.084412,106.0074645&hl=vi&z=16&output=embed",
+    directions:
+      "https://www.google.com/maps/dir/?api=1&destination=C%C3%B4ng%20ty%20Bao%20B%C3%AC%20%C4%90%E1%BA%A1i%20Ngh%C4%A9a&destination_place_id=ChIJPaeKqHinNTER-IPTO8m-mU4",
+  },
+
+  // Ảnh album theo đúng thứ tự hiển thị
+  album: Array.from({ length: 19 }, (_, i) => `assets/photos/album-${String(i + 1).padStart(2, "0")}.jpg`),
+
+  gifts: [
+    { role: "Chú Rể", name: "NGUYEN TIEN DAT", bank: "MBBank", account: "0866933201", qr: "assets/photos/qr.png" },
+  ],
+
+  // Đường dẫn file mp3 (vd "assets/music.mp3"). Để trống: phát giai điệu hộp nhạc tự tạo.
+  music: "",
+
+  // Link Web App của Google Apps Script để lưu xác nhận tham dự + lời chúc (xem README).
+  // Để trống: dữ liệu chỉ lưu trên máy người xem.
+  endpoint: "",
+
+  thanks: "Sự hiện diện của quý khách là niềm vinh hạnh của gia đình chúng tôi!",
+};
