@@ -60,7 +60,7 @@ function doPost(e) {
 
 function admin_(d) {
   if (d.key !== adminKey_()) return { ok: false, error: "key" };
-  const sh = sheet_("guests", ["id", "name", "sent", "sentAt", "created"]);
+  const sh = sheet_("guests", ["id", "name", "sent", "sentAt", "created", "note"]);
 
   if (d.action === "add") {
     const rows = (d.names || [])
@@ -69,17 +69,18 @@ function admin_(d) {
       .slice(0, 300)
       .map((n) => ["g" + Utilities.getUuid().slice(0, 8), clean_(n, 60), false, "", new Date()]);
     if (rows.length) sh.getRange(sh.getLastRow() + 1, 1, rows.length, 5).setValues(rows);
-  } else if (d.action === "sent" || d.action === "remove") {
+  } else if (d.action === "sent" || d.action === "remove" || d.action === "note") {
     const row = sh.getDataRange().getValues().map((r) => r[0]).indexOf(d.id) + 1;
     if (row > 1) {
       if (d.action === "remove") sh.deleteRow(row);
+      else if (d.action === "note") sh.getRange(row, 6, 1, 1).setValues([[clean_(d.note, 200)]]);
       else sh.getRange(row, 3, 1, 2).setValues([[!!d.sent, d.sent ? new Date() : ""]]);
     }
   }
 
   const guests = sh.getDataRange().getValues().slice(1)
     .filter((r) => r[0])
-    .map((r) => ({ id: String(r[0]), name: String(r[1]), sent: r[2] === true }));
+    .map((r) => ({ id: String(r[0]), name: String(r[1]), sent: r[2] === true, note: String(r[5] || "") }));
   const responses = sheet_("data").getDataRange().getValues()
     .filter((r) => r[1] === "rsvp" || r[1] === "wish")
     .map((r) => ({

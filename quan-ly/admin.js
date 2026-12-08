@@ -87,18 +87,31 @@
   const LABEL = { yes: "Sẽ đến", no: "Không đến", wait: "Chưa trả lời" };
   const button = (text, onclick, className = "") => el("button", { type: "button", textContent: text, onclick, className });
 
+  // Ghi chú chỉ hiện ở trang quản lý, dùng để phân biệt khách trùng tên
+  const editNote = (g) => {
+    const note = prompt(`Ghi chú cho "${g.name}" (khách không thấy):`, g.note || "");
+    if (note === null) return;
+    g.note = note.trim().slice(0, 200);
+    render();
+    call("note", { id: g.id, note: g.note });
+  };
+
   const row = (g) => {
     const a = answer(g);
+    const twin = guests.some((x) => x.id !== g.id && same(x.name, g.name));
     const share = async (text, ok) => { if (await copy(text, ok)) setSent(g, true); };
     return el("li", {},
       el("div", { className: "who" },
         el("b", { textContent: g.name }),
+        ...(twin ? [el("span", { className: "tag twin", textContent: "Trùng tên" })] : []),
         el("span", { className: `tag ${g.sent ? "sent" : ""}`, textContent: g.sent ? "Đã gửi" : "Chưa gửi" }),
         el("span", { className: `tag ${a}`, textContent: LABEL[a] || LABEL.wait })),
+      ...(g.note ? [el("p", { className: "note", textContent: `Ghi chú: ${g.note}` })] : []),
       el("div", { className: "acts" },
         button("Copy link", () => share(link(g), "Đã copy link"), "main"),
         button("Copy lời mời", () => share(C.inviteMessage.replace("{name}", g.name).replace("{link}", link(g)), "Đã copy lời mời")),
         button(g.sent ? "Bỏ đánh dấu gửi" : "Đánh dấu đã gửi", () => setSent(g, !g.sent)),
+        button(g.note ? "Sửa ghi chú" : "Ghi chú", () => editNote(g)),
         button("Xoá", () => {
           if (!confirm(`Xoá "${g.name}" khỏi danh sách?`)) return;
           guests = guests.filter((x) => x !== g);
@@ -120,7 +133,7 @@
     const q = $("#search").value.trim().toLocaleLowerCase("vi");
     const f = $("#filter").value;
     const shown = guests.filter((g) =>
-      g.name.toLocaleLowerCase("vi").includes(q) &&
+      `${g.name} ${g.note || ""}`.toLocaleLowerCase("vi").includes(q) &&
       (f === "all" || (f === "sent" && g.sent) || (f === "unsent" && !g.sent) || answer(g) === f));
     $("#guests").replaceChildren(...(shown.length
       ? shown.map(row).reverse()

@@ -29,6 +29,8 @@ ul { list-style: none; }
 .who { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; }
 .who b { flex: 1; min-width: 140px; overflow-wrap: anywhere; }
 .tag { padding: 2px 9px; border-radius: 999px; background: #eee; font-size: 12px; white-space: nowrap; }
+.tag.twin { background: #fdf0cf; color: #7a5600; }
+.note { margin: -2px 0 8px; font-size: 13px; color: #555; overflow-wrap: anywhere; }
 .tag.sent { background: #e5eefc; color: #1d4f9c; }
 .tag.yes { background: #e2f4e5; color: #1d6b2f; }
 .tag.no { background: #fbe6e4; color: #a03126; }
